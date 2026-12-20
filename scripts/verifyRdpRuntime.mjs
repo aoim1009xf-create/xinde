@@ -86,7 +86,9 @@ export function validateRdpBuildRecord(record, manifest, sourceBytes, inputs, ta
 
 export async function verifyRdpBuildInfo(executablePath, record, { run = runRdpCommand, architecture = process.arch } = {}) {
   const options = { signal: AbortSignal.timeout(30_000) };
-  const info = JSON.parse((await run(executablePath, ["--build-info"], options)).stdout);
+  const peExternal = executablePath.endsWith(".exe") && process.platform !== "win32";
+  const invoke = (args) => peExternal ? run("wine", [executablePath, ...args], options) : run(executablePath, args, options);
+  const info = JSON.parse((await invoke(["--build-info"])).stdout);
   const target = record.build.target === "darwin-universal"
     ? architecture === "arm64" ? "aarch64-apple-darwin" : "x86_64-apple-darwin"
     : record.build.slices[0].target;
@@ -94,7 +96,7 @@ export async function verifyRdpBuildInfo(executablePath, record, { run = runRdpC
       info.target !== target || info.buildIdentity !== record.buildIdentity) {
     throw new Error("RDP executable build identity/ABI does not match its provenance");
   }
-  const selfTest = JSON.parse((await run(executablePath, ["--self-test"], { signal: AbortSignal.timeout(30_000) })).stdout);
+  const selfTest = JSON.parse((await invoke(["--self-test"])).stdout);
   if (selfTest.ok !== true) throw new Error("RDP helper self-test failed");
 }
 

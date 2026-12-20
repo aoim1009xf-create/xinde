@@ -86,7 +86,7 @@ describe("Eva presentation", () => {
     style.eva = eva;
     render(<Card.Root<"article"> aria-label="Summary" render={(dom) => <article {...dom} />}>
       <Card.Title<"h2"> render={(dom) => <h2 {...dom} />}>Schedule</Card.Title>
-      <Chip.Root<"time"> dateTime="08:30" render={(dom) => <time {...dom} />}>8:30</Chip.Root>
+      <Chip.Root<"time"> dateTime="08:30" render={(dom: any) => <time {...dom} />}>8:30</Chip.Root>
       <EmptyState.Root<"section"> aria-label="No entries" render={(dom) => <section {...dom} />}>
         <EmptyState.Title>Empty</EmptyState.Title>
       </EmptyState.Root>

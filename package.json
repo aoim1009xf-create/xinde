@@ -193,6 +193,7 @@
     "@noble/hashes": "2.5.0",
     "electron-updater": "6.8.11",
     "ghostty-web": "0.4.0",
+    "heroui-native-pro": "^1.1.1",
     "monaco-editor": "0.58.0",
     "node-pty": "1.1.0",
     "sliver-script": "2.0.0-rc.7",
